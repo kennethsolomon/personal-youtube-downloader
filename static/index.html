@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personal YouTube Downloader</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="masthead">
+          <div>
+            <p class="eyebrow">Personal YouTube Downloader</p>
+            <h1>Download your YouTube videos.</h1>
+          </div>
+          <div class="status-strip" id="statusStrip">
+            <span class="dot pending"></span>
+            <span>Checking tools...</span>
+          </div>
+        </header>
+
+        <form class="panel" id="downloadForm">
+          <label class="field-label" for="urls">Links</label>
+          <textarea
+            id="urls"
+            name="urls"
+            spellcheck="false"
+            placeholder="Paste one YouTube link per line"
+          ></textarea>
+
+          <div class="controls">
+            <div class="segmented" role="radiogroup" aria-label="Download format">
+              <label>
+                <input type="radio" name="format" value="mp4" checked />
+                <span>MP4</span>
+              </label>
+              <label>
+                <input type="radio" name="format" value="mp3" />
+                <span>MP3</span>
+              </label>
+            </div>
+
+            <label class="toggle">
+              <input type="checkbox" id="includePlaylists" />
+              <span class="switch"></span>
+              <span>Include playlists</span>
+            </label>
+          </div>
+
+          <div class="notice">
+            Only download videos you created, own, or have permission to save.
+          </div>
+
+          <button class="primary" id="startButton" type="submit">
+            Start Download
+          </button>
+        </form>
+      </section>
+
+      <aside class="activity">
+        <div class="activity-head">
+          <div>
+            <p class="eyebrow">Live run</p>
+            <h2 id="jobTitle">Ready</h2>
+          </div>
+          <button class="secondary" id="refreshFiles" type="button">Downloads</button>
+        </div>
+
+        <div class="meter" aria-hidden="true">
+          <span id="meterBar"></span>
+        </div>
+
+        <div class="output" id="output">
+          <p class="muted">Logs will appear here while a batch is running.</p>
+        </div>
+
+        <div class="files" id="files"></div>
+      </aside>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
